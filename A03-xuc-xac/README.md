@@ -95,6 +95,16 @@ Script lưu `.vlx` rồi dùng `vlx_extra.Circuit` đọc lại file:
 - **Đã chạy trên Velxio thật (2026-11-10)**: nạp `.vlx` xong Q = 000, chỉ LED C sáng (mặt 1). ROLL = 1 và 6 nhịp CLK cho mặt 2 → 3 → 4 → 5 → 6 → 1 đúng hình chấm (ảnh `img/A03_mat1.png` … `A03_mat6.png`); ROLL = 0 rồi 3 nhịp CLK: giữ mặt 1. Lưu ý: nạp lại cùng file sau khi đã chạy thì FF giữ trạng thái cũ, cần reload trang rồi mở lại để về 000.
 - 60 lần tung là mô phỏng Python; không lặp 60 lần trên Velxio (video chỉ quay chu kỳ 6 mặt và ca giữ).
 
+## Hình chụp Velxio
+
+![Toàn mạch A03 trên Velxio](img/A03-canvas.png)
+
+| Mặt 1 | Mặt 2 | Mặt 3 |
+|---|---|---|
+| ![](img/A03_mat1.png) | ![](img/A03_mat2.png) | ![](img/A03_mat3.png) |
+| **Mặt 4** | **Mặt 5** | **Mặt 6** |
+| ![](img/A03_mat4.png) | ![](img/A03_mat5.png) | ![](img/A03_mat6.png) |
+
 ## Video demo
 
 [Video demo local](video/A03-demo.mp4) — 40,90 s, H.264, 1710×846, seed 140301. Quay mô phỏng Velxio thật: mặt 1 lúc nạp, ROLL = 1 rồi 6 nhịp CLK đi 2, 3, 4, 5, 6, 1 với LED chấm và Q2 Q1 Q0 đúng bảng mặt; ROLL = 0 rồi 3 nhịp CLK giữ mặt 1. Con trỏ di chuyển gần thẳng, dừng rồi mới gạt; 20 lượt gạt 530,3–855,3 ms (mốc 855,3 ms là lượt gạt tại chỗ, không di chuyển); không popup Wire. Video chỉ lưu local, không đưa vào repo.

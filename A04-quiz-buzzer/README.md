@@ -88,6 +88,12 @@ Script dựng mạch, lưu `.vlx`, rồi dùng `vlx_extra.Circuit` đọc lại 
 - **Đã chạy trên Velxio thật (2026-11-10)**: nạp `.vlx` xong LED Đội 1–4/BUZZER = 0000/0, không cần bấm RESET. Chín bước ở bảng hoạt động đều khớp kỳ vọng, gồm ca B3 giữ + RESET lên → 0000/0 (lỗi đã sửa) và B2 rồi B4 → chỉ Đội 2 sáng. Ảnh: `img/A04-canvas.png` (mạch lúc nạp), `img/A04-reset.png` (khung 17,5 s của video: B3 giữ, RESET lên, 4 LED đội và BUZZER tắt). Lưu ý: biểu tượng công tắc gạt của Velxio không đổi hình theo mức 0/1 (so hiệu ảnh giữa khung tất cả 0 và khung B1, B3 = 1 chỉ khác ở con trỏ), nên trạng thái công tắc trong ảnh/video chỉ đọc được qua phụ đề, log recorder và LED.
 - Velxio dùng công tắc gạt thay nút nhấn và LED thay buzzer.
 
+## Hình chụp Velxio
+
+![Toàn mạch A04 trên Velxio](img/A04-canvas.png)
+
+![Sau khi bấm RESET](img/A04-reset.png)
+
 ## Video demo
 
 [Video demo local](video/A04-demo.mp4) — 33,10 s, H.264, 1480×846, seed 140401. Quay mô phỏng Velxio thật đủ 9 bước của bảng hoạt động: B3 thắng (0010/1), B1 bấm sau bị khóa, nhả hết vẫn giữ, B3 giữ + RESET → 0000/0, RESET nhả khi B3 còn giữ vẫn 0000/0, B2 thắng rồi B4 bị khóa (0100/1), RESET về 0000/0. Con trỏ di chuyển gần thẳng, dừng rồi mới gạt; 16 lượt gạt 535,7–791,9 ms; không popup Wire. Video chỉ lưu local, không đưa vào repo.
