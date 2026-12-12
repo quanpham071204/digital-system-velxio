@@ -29,9 +29,9 @@
 | [C08](C08-thanh-ghi-ring-johnson/) | Thanh ghi dịch, đếm vòng, Johnson | 2 | [Mở](https://velxio.dev/quanpham071204/atkll-c08-thanh-ghi-dich-ring-johnson/) | [.vlx](C08-thanh-ghi-ring-johnson/C08-thanh-ghi-ring-johnson.vlx) | [MD](C08-thanh-ghi-ring-johnson/README.md) · [PDF](C08-thanh-ghi-ring-johnson/C08-thanh-ghi-ring-johnson.pdf) · [Video local](C08-thanh-ghi-ring-johnson/video/C08-demo.mp4) |
 | [C09](C09-LFSR-4bit/) | LFSR 4 bit | 2 | [Mở](https://velxio.dev/quanpham071204/atkll-c09-lfsr-4-bit/) | [.vlx](C09-LFSR-4bit/C09-LFSR-4bit.vlx) | [MD](C09-LFSR-4bit/README.md) · [PDF](C09-LFSR-4bit/C09-LFSR-4bit.pdf) · [Video local](C09-LFSR-4bit/video/C09-demo.mp4) |
 | [C10](C10-phat-hien-1011/) | FSM phát hiện chuỗi "1011" | 2 | [Mở](https://velxio.dev/quanpham071204/atkll-c10-phat-hien-chuoi-1011/) | [.vlx](C10-phat-hien-1011/C10-phat-hien-1011.vlx) | [MD](C10-phat-hien-1011/README.md) · [PDF](C10-phat-hien-1011/C10-phat-hien-1011.pdf) · [Video local](C10-phat-hien-1011/video/C10-demo.mp4) |
-| [A03](A03-xuc-xac/) | Xúc xắc điện tử | 2 | [Mở](https://velxio.dev/quanpham071204/atkll-a03-xuc-xac-dien-tu/) | [.vlx](A03-xuc-xac/A03-xuc-xac.vlx) | Trong báo cáo tổng |
-| [A04](A04-quiz-buzzer/) | Bấm chuông giành quyền trả lời | 2 | [Mở](https://velxio.dev/quanpham071204/atkll-a04-quiz-buzzer/) | [.vlx](A04-quiz-buzzer/A04-quiz-buzzer.vlx) | Trong báo cáo tổng |
-| [A06](A06-bai-do-xe/) | Đếm xe bãi đỗ, báo đầy | 2 | [Mở](https://velxio.dev/quanpham071204/atkll-a06-bai-do-xe/) | [.vlx](A06-bai-do-xe/A06-bai-do-xe.vlx) | Trong báo cáo tổng |
+| [A03](A03-xuc-xac/) | Xúc xắc điện tử | 2 | [Mở](https://velxio.dev/quanpham071204/atkll-a03-xuc-xac-dien-tu/) | [.vlx](A03-xuc-xac/A03-xuc-xac.vlx) | [MD](A03-xuc-xac/README.md) · [PDF](A03-xuc-xac/A03-xuc-xac.pdf) · [Video local](A03-xuc-xac/video/A03-demo.mp4) |
+| [A04](A04-quiz-buzzer/) | Bấm chuông giành quyền trả lời | 2 | [Mở](https://velxio.dev/quanpham071204/atkll-a04-quiz-buzzer/) | [.vlx](A04-quiz-buzzer/A04-quiz-buzzer.vlx) | [MD](A04-quiz-buzzer/README.md) · [PDF](A04-quiz-buzzer/A04-quiz-buzzer.pdf) · [Video local](A04-quiz-buzzer/video/A04-demo.mp4) |
+| [A06](A06-bai-do-xe/) | Đếm xe bãi đỗ, báo đầy | 2 | [Mở](https://velxio.dev/quanpham071204/atkll-a06-bai-do-xe/) | [.vlx](A06-bai-do-xe/A06-bai-do-xe.vlx) | [MD](A06-bai-do-xe/README.md) · [PDF](A06-bai-do-xe/A06-bai-do-xe.pdf) · [Video local](A06-bai-do-xe/video/A06-demo.mp4) |
 | A01, A02, A05, A07–A10 | Không chọn (đề cho chọn 2–3 bài ứng dụng) | – | – | – | – |
 
 ## Cấu trúc
