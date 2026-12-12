@@ -91,4 +91,4 @@ Script lưu `.vlx` rồi dùng `vlx_extra.Circuit` đọc lại file:
 
 ## Video demo
 
-[Video demo local](video/A06-demo.mp4) — 207,60 s, H.264, 1600×846, seed 140601. Quay mô phỏng Velxio thật đủ 5 kịch bản ở bảng kiểm chứng: đếm 1 → 6 rồi giữ 6 với HẾT CHỖ đỏ, một xe ra → 5, giữ VAO 3 nhịp chỉ +1, VAO + RA cùng nhịp giữ nguyên, 7 lượt ra về 0 rồi giữ 0 với CÒN CHỖ xanh. Con trỏ di chuyển gần thẳng, dừng rồi mới gạt; 114 lượt gạt 505,6–806,6 ms, hai lượt vượt 800 ms nhẹ (803,1 ms ở 47,0 s và 806,6 ms ở 128,6 s) nhìn vẫn mượt; không popup Wire. Video chỉ lưu local, không đưa vào repo.
+[Video demo](video/A06-demo.mp4) — 207,60 s, H.264, 1600×846, seed 140601. Quay mô phỏng Velxio thật đủ 5 kịch bản ở bảng kiểm chứng: đếm 1 → 6 rồi giữ 6 với HẾT CHỖ đỏ, một xe ra → 5, giữ VAO 3 nhịp chỉ +1, VAO + RA cùng nhịp giữ nguyên, 7 lượt ra về 0 rồi giữ 0 với CÒN CHỖ xanh. Con trỏ di chuyển gần thẳng, dừng rồi mới gạt; 114 lượt gạt 505,6–806,6 ms, hai lượt vượt 800 ms nhẹ (803,1 ms ở 47,0 s và 806,6 ms ở 128,6 s) nhìn vẫn mượt; không popup Wire.
