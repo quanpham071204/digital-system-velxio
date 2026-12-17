@@ -129,5 +129,5 @@ Thống kê: 6 IC, 2 công tắc, 28 điện trở, 26 LED; 63 linh kiện, 136 
 
 ## Video demo
 
-[Video local B01](video/B01-demo.mp4): 4 tổ hợp A/B = 00, 01, 11, 10; quan sát 26 LED của sáu IC. Thời lượng 18,30 s; 1880 × 944; seed 6001. Đã kiểm tra ffprobe, giải mã toàn video và 16 khung/2 s quanh chuyển động chuột.
+[Video local B01](video/B01-demo.mp4): 4 tổ hợp A/B = 00, 01, 11, 10; quan sát 26 LED của sáu IC. Thời lượng 18,30 s; 1880 × 944.
 

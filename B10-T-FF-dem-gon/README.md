@@ -101,7 +101,7 @@ Bộ đếm đếm đúng 0 → 7 rồi quay vòng về 0, và đếm xuống đ
 
 **Phát hiện khi đổi chiều đếm:** gạt DN lúc đang đếm làm bộ đếm **nhảy sai** (đo được: đang ở 1 = 001, gạt DN = 1 thì nhảy thành 7 = 111; đang ở 6 = 110, gạt DN = 0 thì nhảy thành 0 = 000).
 
-Nguyên nhân: tại 001, clock tầng 1 đang là Q̄0 = 0. Gạt DN chuyển sang Q0 = 1, tạo ra một **cạnh lên giả** nên FF1 đảo. FF1 đảo lại tạo cạnh lên giả cho FF2. Đây chính là điểm yếu của việc dùng ngõ ra FF (qua mạch tổ hợp) làm clock. Cách khắc phục: chỉ đổi DN khi đã khóa clock, hoặc dùng bộ đếm đồng bộ lên/xuống (C05), nơi mọi FF dùng chung một clock và DN chỉ đi vào ngõ vào dữ liệu.
+Nguyên nhân: dừng CLK ngoài không đủ vì DN chọn nguồn clock cho tầng sau. Tại 001, đổi DN từ 0 sang 1 chuyển CLK1 từ Q̄0=0 sang Q0=1; tại 110, đổi DN từ 1 sang 0 chuyển CLK1 từ Q0=0 sang Q̄0=1. Cả hai đều tạo cạnh lên giả ở FF1 và có thể kéo theo FF2. Velxio ghi nhận 001→111 và 110→000. Để khắc phục, dùng bộ đếm đồng bộ như C07: các FF dùng chung CLK, DN chỉ đi vào logic dữ liệu.
 
 ## 4. (c) Trễ tích lũy và glitch giải mã
 
@@ -148,4 +148,4 @@ Cách khắc phục: dùng **bộ đếm đồng bộ** (mọi FF chung clock, C
 
 ## Video demo
 
-[Video demo local](video/B10-demo.mp4) — 174,67 s, H.264, 1880×944. Quay Velxio thật 55 trạng thái: ba phiên bản T-FF giữ khi T=0, đảo khi T=1; bộ đếm gợn chín cạnh lên mỗi chiều, đủ vòng đếm lên/xuống. Video giữ và ghi phụ đề hiện tượng đổi DN gây nhảy 001 → 111 và 110 → 000 như mục 3.3. Con trỏ di chuyển mượt, gần thẳng và rung nhẹ; seed 6010.
+[Video demo local](video/B10-demo.mp4) — 174,67 s, H.264, 1880×944. Quay Velxio thật 55 trạng thái: ba phiên bản T-FF giữ khi T=0, đảo khi T=1; bộ đếm gợn chín cạnh lên mỗi chiều, đủ vòng đếm lên/xuống. Video giữ và ghi phụ đề hiện tượng đổi DN gây nhảy 001 → 111 và 110 → 000 như mục 3.3.

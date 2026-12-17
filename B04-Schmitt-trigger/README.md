@@ -185,3 +185,7 @@ Kết quả tính: ngõ ra 1Y chỉ có **đúng một** cạnh lên (42,3 ms) c
 - NXP / Nexperia, *74HC14; 74HCT14 Hex inverting Schmitt trigger*, datasheet (Transfer characteristics, ứng dụng bộ dao động).
 - Velxio, mã nguồn `frontend/src/simulation/spice/componentToSpice.ts` (mô hình 74HC14), `storeAdapter.ts` (chọn `.op`/`.tran`), `analogScopeFeed.ts`.
 - J. Ganssle, *A Guide to Debouncing* (đo thời gian dội của nút nhấn thực tế).
+
+## Video demo
+
+[Video demo local](video/B04-demo.mp4) — 53,37 s, H.264, 1880×944. Phần clock quan sát hai LED đứng yên trên Velxio, phù hợp giới hạn giá trị mẫu cuối ở mục 3.5; video không thể hiện nhấp nháy hoặc chứng minh quan hệ pha. Phần chống dội gồm năm lần nhấn giữ 2 s và nhả 2 s: hai LED cùng sáng khi nhấn, cùng tắt khi nhả. Không có dữ liệu Scope vì menu thêm kênh không có kênh 74HC14; video chỉ xác nhận trạng thái hiển thị và logic nút nhấn, không xác nhận dạng sóng hoặc hiệu quả lọc dội theo thời gian.

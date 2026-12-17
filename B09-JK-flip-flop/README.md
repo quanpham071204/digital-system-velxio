@@ -139,4 +139,4 @@ Với JK **kích mức** (latch), khi J = K = 1 và CLK = 1 kéo dài hơn trễ
 
 ## Video demo
 
-[Video demo local](video/B09-demo.mp4) — 73 s, H.264, 1880×944. Quay Velxio thật 23 trạng thái: JK giữ, đặt, xóa và đảo ba lần; đổi J/K khi CLK cao cho thấy Q giữ đến cạnh lên kế tiếp. Q̄ luôn ngược Q. Con trỏ di chuyển mượt, gần thẳng và rung nhẹ; seed 6009.
+[Video demo local](video/B09-demo.mp4) — 73 s, H.264, 1880×944. Quay Velxio thật 23 trạng thái: JK giữ, đặt, xóa và đảo ba lần; đổi J/K khi CLK cao cho thấy Q giữ đến cạnh lên kế tiếp. Q̄ luôn ngược Q.

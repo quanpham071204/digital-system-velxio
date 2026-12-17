@@ -69,10 +69,10 @@ Phép trừ có dấu có đúng **4 trong 16** trường hợp tràn: `00−10`
 
 Từ thư mục repo chạy `python tools/gen_c02.py C02-cong-tru-2bit/C02-cong-tru-2bit.vlx`. Script lưu rồi đọc lại JSON từ file `.vlx`, truy ngược dây từ điện trở LED qua các cổng, đối chiếu cả 32 tổ hợp với phép tính số nguyên và điều kiện tràn có dấu. Kiểm chứng logic không thay thế mô phỏng Velxio hoặc đo mạch thật.
 
-Velxio cấp VCC nội bộ cho IC theo quy ước project; phần cứng thật cần nối VCC/GND đúng chân, tụ decoupling gần mỗi IC, mức xác định cho các đầu vào không dùng và kiểm tra dòng LED theo datasheet. Chưa khẳng định đã chạy mô phỏng hoặc đo phần cứng.
+Velxio cấp VCC nội bộ cho IC theo quy ước project; phần cứng thật cần nối VCC/GND đúng chân, tụ decoupling gần mỗi IC, mức xác định cho các đầu vào không dùng và kiểm tra dòng LED theo datasheet. Chưa đo trên phần cứng.
 
 ## PDF và video
 
-Báo cáo: [C02-cong-tru-2bit.pdf](C02-cong-tru-2bit.pdf). Chưa có video demo: cửa sổ Velxio đang thu nhỏ, công cụ UI không quan sát được và không cung cấp thao tác di chuyển con trỏ mượt theo đường vòng. Không tạo video thay thế bằng ảnh tĩnh hoặc khẳng định LED đã được quan sát.
+Báo cáo: [C02-cong-tru-2bit.pdf](C02-cong-tru-2bit.pdf). Khung video ở Hình C02.2 trong báo cáo tổng hợp (25,08 s) minh họa tràn khi trừ: A=01, B=11, M=1 cho S1S0=10, C=0, OV=1.
 
 

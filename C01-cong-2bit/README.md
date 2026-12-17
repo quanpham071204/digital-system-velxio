@@ -76,20 +76,10 @@ Thêm FA bit 2 và bit 3 cùng cấu trúc; nối Cout bit 1 → Cin bit 2, Cout
 Velxio cấp VCC nội bộ cho IC; lắp mạch thật phải cấp đúng chân VCC/GND, thêm tụ decoupling gần từng IC, nối mức xác định cho đầu vào cổng dư và kiểm tra khả năng dòng LED theo datasheet. Đã nạp project trên Velxio và đối chiếu trực quan 10 tổ hợp trong video; kiểm tra Boolean từ dây nối bao phủ đủ 32/32. Chưa đo trên phần cứng thật. Báo cáo PDF: `C01-cong-2bit.pdf`.
 
 
-## Video demo và cách quay lại
+## Video demo
 
-[Video local C01-demo.mp4](video/C01-demo.mp4): 57,966667 giây, 1920×1032, 30 fps (ffprobe). Đã giải mã toàn bộ bằng ffmpeg không lỗi. Nhãn EXPECTED là đáp án tính trước; LED trên canvas là đầu ra mô phỏng được quan sát. Mười tổ hợp: (A,B,Cin) = (0,0,0), (0,0,1), (1,0,1), (1,1,0), (1,1,1), (3,0,1), (2,2,0), (2,3,1), (3,3,0), (3,3,1), giữ khoảng 3 giây mỗi tổ hợp. Ba LED từ trên xuống: S0, S1, Cout.
+[Video local C01-demo.mp4](video/C01-demo.mp4): 57,966667 giây, 1920×1032, 30 fps (ffprobe). Công tắc từ trên xuống: A0, B0, A1, B1, Cin. Nhãn EXPECTED là đáp án tính trước; LED trên canvas là đầu ra mô phỏng được quan sát. Mười tổ hợp: (A,B,Cin) = (0,0,0), (0,0,1), (1,0,1), (1,1,0), (1,1,1), (3,0,1), (2,2,0), (2,3,1), (3,3,0), (3,3,1), giữ khoảng 3 giây mỗi tổ hợp. Ba LED từ trên xuống: S0, S1, Cout.
 
 ![Đối chiếu 10 cảnh ổn định](img/verified-review.png)
 
-![Chuột đi qua các vị trí trung gian trong bản quay cuối](img/final-cursor-motion.png)
-
-Script dùng Desktop Duplication (`ddagrab`) để bắt con trỏ đúng; thử `gdigrab` ban đầu có con trỏ đứng hình. Chuột được điều khiển qua 40 điểm easing, thời gian đặt 600 ms; thời gian thực có thể dài hơn vì lịch xử lý Windows. Không dịch chuyển tức thời giữa công tắc.
-
-Quay lại bằng PowerShell 7, với ffmpeg có sẵn: mở file .vlx, phóng to Chrome trên màn hình 1920×1080 / 100%, chọn Circuit, thu gọn AI, bấm Reset view (100%). Công tắc từ trên xuống A0, B0, A1, B1, Cin; truyền đúng trạng thái đang có (project mới nạp đều 0). Không di chuyển chuột hoặc đổi cửa sổ khi quay.
-
-```powershell
-pwsh -File tools/record_demo.ps1 -InitialA 0 -InitialB 0 -InitialCin 0 -Output C01-cong-2bit/video/C01-demo-new.mp4
-```
-
-Script không ghi đè video đích đã có; các file phụ caption/progress/log trong `video/` được dùng lại. `cases.log` ghi thời điểm theo đồng hồ sau khi xác nhận ffmpeg đã bắt được khung hình đầu, không phải timestamp tuyệt đối của video. Các bản take1/take2/dda-partial được giữ để không xóa file; dùng C01-demo.mp4 làm bản chính. Video chưa upload hoặc push.
+![Khung hình tham khảo](img/final-cursor-motion.png)

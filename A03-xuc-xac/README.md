@@ -75,7 +75,7 @@ Chuỗi 60 lần: `525253111666632316143632355345433323424122526261525622321163`
 
 Kỳ vọng 10 lần/mặt. χ² = Σ(O − 10)²/10 = **5,20** < 11,07 (ngưỡng 5 %, 5 bậc tự do) → không bác bỏ giả thuyết phân bố đều. Độ lệch (mặt 4 chỉ 5 lần) là dao động bình thường với 60 mẫu.
 
-Nhận xét: mạch hoàn toàn tất định; "ngẫu nhiên" đến từ thời gian giữ nút của người. Vì một lần giữ dài hơn rất nhiều chu kỳ đếm (≥ 1500 vòng qua 6 mặt) và sai lệch thời gian bấm của người (hàng chục ms = hàng trăm xung) lớn hơn nhiều chu kỳ 6 xung, kết quả gần đều. Nếu clock quá chậm (vài Hz) người chơi có thể canh được mặt. Velxio với CLK gạt tay không tạo được tính ngẫu nhiên này: 60 lần tung trên Velxio chỉ nên dùng để kiểm hiển thị.
+Nhận xét: mạch hoàn toàn tất định. Trong mô hình Python, giữ nút 0,30–1,50 s với clock 5 kHz cho 1.500–7.500 cạnh clock, tương đương 250–1.250 vòng qua sáu mặt. Mặt dừng phụ thuộc thời điểm nhả nút; nếu clock quá chậm (vài Hz), người chơi có thể canh được mặt. Với CLK gạt tay, giữ ROLL trên Velxio không làm mạch tự đếm nhanh. Mẫu 60 lần tung ở trên không phải 60 lần đo trên Velxio.
 
 ## Kiểm chứng
 
@@ -107,4 +107,4 @@ Script lưu `.vlx` rồi dùng `vlx_extra.Circuit` đọc lại file:
 
 ## Video demo
 
-[Video demo](video/A03-demo.mp4) — 40,90 s, H.264, 1710×846, seed 140301. Quay mô phỏng Velxio thật: mặt 1 lúc nạp, ROLL = 1 rồi 6 nhịp CLK đi 2, 3, 4, 5, 6, 1 với LED chấm và Q2 Q1 Q0 đúng bảng mặt; ROLL = 0 rồi 3 nhịp CLK giữ mặt 1. Con trỏ di chuyển gần thẳng, dừng rồi mới gạt; 20 lượt gạt 530,3–855,3 ms (mốc 855,3 ms là lượt gạt tại chỗ, không di chuyển); không popup Wire.
+[Video demo](video/A03-demo.mp4) — 40,90 s, H.264, 1710×846. Quay mô phỏng Velxio thật: mặt 1 lúc nạp, ROLL = 1 rồi 6 nhịp CLK đi 2, 3, 4, 5, 6, 1 với LED chấm và Q2 Q1 Q0 đúng bảng mặt; ROLL = 0 rồi 3 nhịp CLK giữ mặt 1.

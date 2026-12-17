@@ -137,3 +137,7 @@ Dữ liệu nhận (1000 hoặc 1111) đã sai nhưng LED OK vẫn sáng. **Gi�
 
 - M. Morris Mano, *Digital Design*, mục "Parity generation and checking".
 - Nexperia, *74HC86 Quad 2-input EXCLUSIVE-OR gate*, datasheet.
+
+## Video demo
+
+[Video demo local](video/B05-demo.mp4) — 93,73 s, H.264, 1880×944. Video ghép hai clip Velxio thật, gồm 24 cảnh: tám dữ liệu ở mỗi chế độ even/odd (16 cảnh không lỗi), năm lỗi đơn, hai lỗi đôi và một cảnh khôi phục. Lỗi đơn làm ERR=1/OK=0; lỗi đôi minh họa giới hạn parity với ERR=0/OK=1.

@@ -131,4 +131,4 @@ Kết quả đọc từ trạng thái LED khi gạt 4 tổ hợp A, B (1 = LED s
 
 ## Video demo
 
-[Video demo local](video/B03-demo.mp4) — 17,13 s, H.264, 1880×944. Quay mô phỏng Velxio thật đủ bốn tổ hợp A/B: 00 → 01 → 11 → 10; LED NOT A, OR, AND, NAND, XNOR đối chiếu bảng chân trị. Con trỏ di chuyển gần thẳng, rung nhẹ và dừng tại công tắc; seed 6003.
+[Video demo local](video/B03-demo.mp4) — 17,13 s, H.264, 1880×944. Quay mô phỏng Velxio thật đủ bốn tổ hợp A/B: 00 → 01 → 11 → 10; LED NOT A, OR, AND, NAND, XNOR đối chiếu bảng chân trị.

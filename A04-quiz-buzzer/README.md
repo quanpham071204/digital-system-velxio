@@ -96,4 +96,4 @@ Script dựng mạch, lưu `.vlx`, rồi dùng `vlx_extra.Circuit` đọc lại 
 
 ## Video demo
 
-[Video demo](video/A04-demo.mp4) — 33,10 s, H.264, 1480×846, seed 140401. Quay mô phỏng Velxio thật đủ 9 bước của bảng hoạt động: B3 thắng (0010/1), B1 bấm sau bị khóa, nhả hết vẫn giữ, B3 giữ + RESET → 0000/0, RESET nhả khi B3 còn giữ vẫn 0000/0, B2 thắng rồi B4 bị khóa (0100/1), RESET về 0000/0. Con trỏ di chuyển gần thẳng, dừng rồi mới gạt; 16 lượt gạt 535,7–791,9 ms; không popup Wire.
+[Video demo](video/A04-demo.mp4) — 33,10 s, H.264, 1480×846. Quay mô phỏng Velxio thật đủ 9 bước của bảng hoạt động: B3 thắng (0010/1), B1 bấm sau bị khóa, nhả hết vẫn giữ, B3 giữ + RESET → 0000/0, RESET nhả khi B3 còn giữ vẫn 0000/0, B2 thắng rồi B4 bị khóa (0100/1), RESET về 0000/0.

@@ -128,7 +128,7 @@ Q̄ nối về D nên mỗi cạnh lên D = Q̄, tức Q đảo. Q đổi một 
 | Khi EN/CLK = 1 mà D đổi | Q đổi theo ngay (bước a3, a6: LED cam) | Q giữ nguyên (LED đỏ) |
 | Cấu tạo | 1 chốt SR có cổng điều khiển | 2 chốt nối tiếp (master–slave) hoặc 3 chốt như 74HC74 |
 | Dùng khi | Giữ dữ liệu theo mức (bus, 74HC573) | Mạch đồng bộ: thanh ghi, bộ đếm, máy trạng thái |
-| Rủi ro | Hồi tiếp Q → D khi EN = 1 tạo dao động (race) | Không, vì mỗi cạnh chỉ cập nhật một lần, nên mạch chia 2 ở (c) hoạt động được |
+| Rủi ro | Khi EN=1 đủ lâu, hồi tiếp Q̄→D có thể làm latch đảo liên tục. Hồi tiếp Q→D chỉ giữ nguyên giá trị. | Không, vì mỗi cạnh chỉ cập nhật một lần, nên mạch chia 2 ở (c) hoạt động được |
 
 Thí nghiệm (a) chính là phép so sánh trực tiếp: cùng D, cùng CLK/EN, nhưng latch đổi ở a3 và a6, flip-flop thì không.
 
@@ -163,4 +163,4 @@ Bậc độ lớn cho 74HC74 ở VCC = 4,5 V, 25 °C (theo datasheet NXP/Nexperi
 
 ## Video demo
 
-[Video demo local](video/B08-demo.mp4) — 79,63 s, H.264, 1880×944. Quay Velxio thật 25 trạng thái: so sánh D-FF kích cạnh lên với latch trong suốt khi CLK cao; thử PRE/CLR bất đồng bộ; bộ chia hai qua bốn cạnh lên CLK. Q của D-FF và bộ chia ban đầu bằng 0; trạng thái latch lúc khởi động không được giả định. Con trỏ di chuyển mượt, gần thẳng và rung nhẹ; seed 6008.
+[Video demo local](video/B08-demo.mp4) — 79,63 s, H.264, 1880×944. Quay Velxio thật 25 trạng thái: so sánh D-FF kích cạnh lên với latch trong suốt khi CLK cao; thử PRE/CLR bất đồng bộ; bộ chia hai qua bốn cạnh lên CLK. Q của D-FF và bộ chia ban đầu bằng 0; trạng thái latch lúc khởi động không được giả định.
