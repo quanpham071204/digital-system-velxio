@@ -48,4 +48,23 @@ Nếu không có cạnh lên, trạng thái FF giữ nguyên kể cả khi U tha
 
 Từ thư mục repo chạy `python tools/gen_c07.py C07-dem-len-xuong/C07-dem-len-xuong.vlx`. Script lưu rồi dùng `vlx_extra.Circuit` đọc file, cấp 8 trạng thái và 2 chiều, kiểm các chuyển CLK 0→1, 1→1 và 1→0: 48 trường hợp; đồng thời kiểm cờ OVER, ba chân clock chung và đổi U không có cạnh rồi đếm tiếp theo chiều mới. Chuỗi từ 000: lên 0→1→2→3→4→5→6→7→0; xuống 0→7→6→5→4→3→2→1→0.
 
+
+## Ảnh kiểm trực tiếp trên Velxio
+
+Dùng đèn hiển thị để kiểm logic số. Khi chụp, giao diện hiện cảnh báo SPICE không hội tụ; chỉ đọc mức logic trên LED, không dùng số liệu analog.
+
+![Hình C07.3](img/C07-001-U1.png)
+*Hình C07.3: U=1, cạnh lên đưa 000 tới Q2Q1Q0=001; ảnh chụp sau khi hạ CLK.*
+
+![Hình C07.4](img/C07-001-U0.png)
+*Hình C07.4: Đổi U từ 1 sang 0 khi CLK=0; Q2Q1Q0 vẫn là 001.*
+
+![Hình C07.5](img/C07-000-OVER1.png)
+*Hình C07.5: U=0, cạnh lên đưa 001 về 000; OVER sáng báo biên trước khi quay vòng.*
+
+![Hình C07.6](img/C07-111-OVER0.png)
+*Hình C07.6: U=0, cạnh lên tiếp theo đưa 000 về 111 và OVER tắt.*
+
+OVER là cờ tổ hợp trạng thái biên trước cạnh quay vòng; chưa đo trễ hoặc glitch.
+
 Mô hình kiểm tra cấp trạng thái, không chứng minh khởi động phần cứng. Chuỗi kiểm tra bắt đầu từ trạng thái 0 được cấp cho bộ kiểm chứng; trạng thái khi nạp Velxio cần quan sát. Mạch thật cần khởi tạo phù hợp, chống dội clock và đáp ứng setup/hold cho U. Do trễ cổng và lệch thời điểm Q trên phần cứng, OVER tổ hợp có thể glitch; cần chốt/đồng bộ nếu mạch sau yêu cầu tín hiệu ổn định. Ở 39,0 s, Hình C07.2 trong báo cáo cho thấy CLK ở mức thấp và Q=000; khung này không đo trễ của OVER.

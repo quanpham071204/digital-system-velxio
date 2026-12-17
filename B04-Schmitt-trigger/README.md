@@ -21,7 +21,7 @@
 - (b) Chống dội nút nhấn bằng RC + 74HC14: mỗi lần nhấn chỉ có một cạnh xung.
 - Giải thích vai trò ngưỡng V_T+ và V_T−.
 
-**Tóm tắt kết quả:** Velxio **không** mô phỏng được bộ dao động RC (lý do ở mục 4.2). Theo đề, phần (a) dùng khối tạo xung có sẵn của Velxio thay cho bộ dao động, còn phần tính RC trình bày ở mục 3. Mạch chống dội (b) chạy đúng logic trong Velxio. Vì Velxio không tạo dội phím, hiện tượng dội được giải thích bằng lý thuyết và giản đồ tính toán.
+**Tóm tắt kết quả:** Lần thử không đọc được chu kỳ dao động RC trên Scope. Phần (a) dùng khối tạo xung của Velxio thay thế; mục 3 trình bày phép tính RC. Phần (b) xác nhận logic đóng/ngắt, không đo hiệu quả lọc dội.
 
 ## 2. Cơ sở lý thuyết: Schmitt trigger và ngưỡng V_T+, V_T−
 
@@ -42,7 +42,7 @@ Cổng đảo thường chỉ có **một** ngưỡng (≈ VCC/2). Khi ngõ vào
 
 | Nguồn ngưỡng | V_T+ | V_T− | V_H |
 |---|---|---|---|
-| Mô hình 74HC14 trong Velxio (mã nguồn `componentToSpice.ts`) | 0,6·VCC = 3,0 V | 0,4·VCC = 2,0 V | 1,0 V |
+| Giả định dùng để tính lý thuyết | 0,6·VCC = 3,0 V | 0,4·VCC = 2,0 V | 1,0 V |
 | Datasheet 74HC14 (NXP/Nexperia), VCC = 4,5 V, giá trị điển hình* | ≈ 2,4 V | ≈ 1,4 V | ≈ 1,0 V |
 
 \* Cần đối chiếu lại bảng *Transfer characteristics* trong datasheet khi lắp mạch thật; ngưỡng thực tế trải rộng giữa min và max, nên tần số thật lệch so với tính toán.
@@ -68,10 +68,10 @@ Thời gian nạp từ V_T− lên V_T+ và xả từ V_T+ xuống V_T−:
 
 | Ngưỡng | k = ln[(VCC−V_T−)/(VCC−V_T+)] + ln(V_T+/V_T−) | Công thức |
 |---|---|---|
-| Velxio (3,0 / 2,0 V, VCC = 5 V) | ln(3/2) + ln(3/2) = 0,811 | f ≈ 1 / (0,81·R·C) |
+| Giả định tính lý thuyết (3,0 / 2,0 V, VCC = 5 V) | ln(3/2) + ln(3/2) = 0,811 | f ≈ 1 / (0,81·R·C) |
 | Datasheet điển hình (2,4 / 1,4 V, VCC = 5 V) | ln(3,6/2,6) + ln(2,4/1,4) = 0,864 | f ≈ 1 / (0,86·R·C) |
 
-Kết quả khớp công thức gợi ý của đề, f ≈ 1/(0,8·R·C). Với ngưỡng đối xứng quanh VCC/2 (Velxio), t_H = t_L nên chu kỳ nhiệm vụ 50%.
+Kết quả khớp công thức gợi ý của đề, f ≈ 1/(0,8·R·C). Với cặp ngưỡng đối xứng giả định quanh VCC/2, t_H = t_L và hệ số lấp đầy lý thuyết là 50%.
 
 ### 3.3. Chọn linh kiện (tính với k = 0,81)
 
@@ -84,21 +84,21 @@ Dải chỉnh ±23% quanh giá trị danh định, đủ bù sai lệch ngưỡn
 
 Project `B04a-dao-dong-RC.vlx` dựng đúng hai mạch này trên cổng 1 và 2 của 74HC14, biến trở mắc kiểu rheostat (chân GND nối chung con trượt), LED đỏ (1 Hz) và xanh lá (1 kHz) ở ngõ ra. Các ngõ vào 3A–6A không dùng nối GND.
 
-### 3.4. Thử trong Velxio: không dao động
+### 3.4. Thử trong Velxio: chưa đọc được chu kỳ RC trên Scope
 
 | Thử nghiệm | Kết quả |
 |---|---|
-| Mở `B04a-dao-dong-RC.vlx`, không mở scope | Velxio chạy phân tích DC `.op`, ra một điểm làm việc giả (hai nút ngõ vào ≈ 1,8 V và 2,3 V, cả hai ngõ ra 5 V, trái với định luật Kirchhoff vì tụ hở mạch ở DC). Hai LED sáng đứng yên. |
-| Mở Oscilloscope, đo 2A và 2Y (scope buộc Velxio chạy `.tran` 20 ms) | Cả hai kênh là đường thẳng, không có dao động (ảnh dưới). |
+| Mở mạch B04a-dao-dong-RC.vlx mà chưa mở Scope | Hai LED sáng đứng yên trong lần quan sát; không suy ra chu kỳ từ trạng thái này. |
+| Mở Scope, xem 2A và 2Y | Hai kênh hiển thị đường thẳng trong lần thử (ảnh dưới); không đọc được chu kỳ. |
 | Thử riêng mạch tối giản (1 cổng, R 12 kΩ, C 100 nF) | ngspice báo `Dynamic gmin stepping failed` (`.op`) và `Transient op failed, timestep too small` (`.tran`). |
 
-![RC oscillator không dao động trong Velxio](img/B04a_rc_scope.png)
+![Scope của lần thử RC: hai kênh hiển thị đường thẳng](img/B04a_rc_scope.png)
 
-**Nguyên nhân** (đọc từ mã nguồn Velxio):
+**Giới hạn của lần thử:** kết quả dưới đây không loại trừ mô phỏng dao động bằng cấu hình khác.
 
-1. Velxio chỉ chạy mô phỏng quá độ (`.tran`) khi có Signal Generator dạng AC, hoặc tụ nối với chân vi điều khiển đang xuất tín hiệu. Mạch chỉ có nguồn DC + R + C nên Velxio chỉ giải `.op`, không có trục thời gian.
+1. Khi không mở Scope, trạng thái xác lập không cho biết chu kỳ dao động.
 2. Ở chế độ DC, tụ hở mạch nên V_1A = V_1Y. Mô hình Schmitt `V(Y) = 5·(1 − u(V(A) − ngưỡng(V(Y))))` khi đó **vô nghiệm**: Y = 5 V đòi Y = 0 V và ngược lại. Mạch dao động không có điểm cân bằng DC. ngspice hoặc báo lỗi, hoặc dừng ở một nghiệm giả.
-3. Ngay cả khi có `.tran`, Velxio luôn chạy lại từ t = 0 và chỉ dài tối đa 0,4 s, không chạy liên tục. Vì vậy LED 1 Hz không thể nhấp nháy theo thời gian thực.
+3. Cửa sổ quan sát ngắn hoặc đường thẳng trên màn hình không đủ để kết luận mọi cấu hình đều không mô phỏng được dao động.
 
 ### 3.5. Thay thế trong mô phỏng: khối tạo xung + 74HC14
 
@@ -150,7 +150,7 @@ Vai trò từng linh kiện:
 | 74HC14 | Sườn RC chậm, nếu dùng cổng thường thì ngõ ra dao động khi V_C ở gần ngưỡng. Hysteresis 1 V biến sườn chậm thành **một** cạnh sạch. Cổng đảo nên 1Y = 1 khi đang nhấn. |
 | Cổng 2 (X trực tiếp → 2A) | Để so sánh: không có RC, dội phím đi thẳng ra 2Y. |
 
-**Độ trễ phản hồi:** sau lần nảy cuối, V_C xả từ ≈ 5 V xuống V_T− = 2 V mất t = τ·ln(5/2) ≈ 22 × 0,92 ≈ 20 ms. Thời gian này đủ dài để lọc dội 1–20 ms, đủ ngắn để người dùng không thấy trễ.
+**Độ trễ phản hồi ước tính:** sau lần nảy cuối, với V_T− giả định là 2 V, tụ xả từ ≈5 V đến ngưỡng trong τ·ln(5/2) ≈22×0,92 ≈20 ms. Không bảo đảm lọc mọi dạng xung dội; chưa đo thời gian đáp ứng thực.
 
 ### 4.3. Kết quả trong Velxio
 
@@ -167,7 +167,7 @@ Velxio giải mạch này bằng `.op` (trạng thái xác lập), và tiếp đ
 
 ### 4.4. Giản đồ lý thuyết
 
-Script `tools/plot_b04_debounce.py` mô phỏng mạch trên theo thời gian với tiếp điểm có dội giả lập (nhấn tại 20 ms, nảy 6 lần tới 26,5 ms; nhả tại 120 ms, nảy 4 lần tới 124,5 ms), ngưỡng theo mô hình Velxio:
+Script tools/plot_b04_debounce.py minh họa lý thuyết với tiếp điểm dội giả lập (nhấn 20 ms, nảy 6 lần tới 26,5 ms; nhả 120 ms, nảy 4 lần tới 124,5 ms). Ngưỡng 3,0/2,0 V là giả định tính:
 
 ![Chống dội lý thuyết](img/B04b_ly_thuyet.png)
 
@@ -175,7 +175,7 @@ Kết quả tính: ngõ ra 1Y chỉ có **đúng một** cạnh lên (42,3 ms) c
 
 ## 5. Khác biệt giữa mô phỏng và mạch thật
 
-1. **Bộ dao động RC** không chạy trong Velxio (mục 3.4). Mạch thật sẽ dao động với tần số theo mục 3.3, sai lệch chủ yếu do V_T+, V_T− khác nhau giữa các IC và dung sai tụ (điện phân thường ±20%).
+1. **Bộ dao động RC:** lần thử không đọc được chu kỳ trên Scope (mục 3.4). Mục 3.3 chỉ ước tính tần số; mạch thật còn phụ thuộc ngưỡng V_T+, V_T− và dung sai linh kiện.
 2. **Dội phím** không được mô phỏng. Trên mạch thật, LED đỏ (2Y) có thể nháy không thấy được bằng mắt nhưng mạch đếm sẽ đếm sai; đo bằng oscilloscope thật sẽ thấy chuỗi xung.
 3. **Chân VCC** của 74HC14 không nối dây trong Velxio (B01 mục 5); mạch thật phải nối +5 V và tụ 100 nF sát chân 14.
 4. Mạch clock 74HC14 chỉ dùng được trong các bài Nhóm 1. Các bài có Flip-Flop (B08–B10) lấy clock từ công tắc gạt, vì Velxio không cho Signal Generator làm clock Flip-Flop.

@@ -50,23 +50,23 @@ Tổng linh kiện: 4 D-FF, 10 OR, 12 NOR (4 NOR dùng làm NOT), 5 công tắc 
 | 4 | Đội 3 bấm lại | 0010 | 1 | không tạo cạnh (Q̄3 = 0) |
 | 5 | RESET | 0000 | 0 | xóa bằng cạnh CLK, D = 0 |
 | 6 | Thả RESET | 0000 | 0 | mở vòng mới |
-| 7 | Đội 2 và Đội 4 bấm cùng một thời điểm | 0100 | 1 | ưu tiên Đội 2 |
+| 7 | B2 và B4 lên 1 trong cùng bước của bộ kiểm logic không trễ | 0100 | 1 | mô hình chọn Đội 2; không phải thử hai nút đồng thời trên Velxio |
 | 8 | RESET, thả RESET | 0000 | 0 | |
 
 Kết quả bảng trên được in ra bởi script kiểm chứng (mục cuối), không phải chụp từ Velxio.
 
 ## Phân tích hai nút cách nhau dưới 1 µs
 
-Gọi Δt là khoảng cách giữa cạnh lên của B1 và B2 (B1 trước). Đường khóa có trễ `t_lock = t_CLK→Q + t_OR(ANY) + t_OR(H) + t_NOR(D)`; với họ 74HC ở 5 V cỡ 15–20 ns + 3 × 8–10 ns ≈ 40–50 ns. Cộng thêm thời gian thiết lập t_su ≈ 5–20 ns của FF2.
+Đặt Δt là khoảng cách giữa hai cạnh lên. Ước tính t_lock,i = t_CLK→Q + n·t_OR + t_NOR, với n=2, 3, 4, 5 cho D1–D4. Theo các trị số datasheet điển hình/tối đa dùng trong báo cáo: D1 49/93 ns, D2 59/113 ns, D3 69/133 ns, D4 79/153 ns. Cộng t_su=20 ns: D1 69/113, D2 79/133, D3 89/153, D4 99/173 ns. Đây là cặp điển hình/tối đa theo mô hình, không phải tối thiểu/tối đa hay số đo.
 
 | Δt | Điều xảy ra | Kết quả |
 |---|---|---|
-| Δt > t_lock + t_su (≈ 60 ns) | D2 đã là 0 trước cạnh của FF2 | chỉ Đội 1, đúng thứ tự |
-| 0 ≤ Δt < t_lock, đội số nhỏ (B1) trước | Khối khóa chưa kịp, nhưng B1 đang ở mức 1 nên H2 = 1 → D2 = 0 | chỉ Đội 1 (luật ưu tiên che được) |
-| 0 < Δt' < t_lock, đội số **lớn** (B2) trước B1 | FF2 đã nạp 1 nhưng ANY chưa kịp lên, FF1 vẫn thấy D1 = 1 | **có thể 2 đèn** — lỗ hổng còn lại của mạch không clock |
-| Cạnh của B1 rơi đúng vào cửa sổ setup/hold của FF2 (D2 đang đổi 1→0 đúng lúc cạnh CLK2) | FF2 có thể **bất ổn định (metastability)**: Q2 lơ lửng giữa 0 và 1 một thời gian rồi rơi ngẫu nhiên về 0 hoặc 1 | có thể sáng 2 đèn thoáng qua hoặc ổn định cả 2 nếu Q2 rơi về 1 |
+| Δt lớn hơn thời gian khóa của đường tới đội sau cộng setup (ví dụ D2: 79/133 ns điển hình/tối đa theo mô hình) | D2 đã khóa trước cạnh sau nếu thỏa các giả thiết tính | Ước tính, không phải bảo đảm phần cứng |
+| Hai nút cùng bước trong mô hình logic không trễ | B2 và B4 được cập nhật trong cùng bước; logic ưu tiên chọn B2 | Chỉ là kiểm logic |
+| Hai nút thật có cạnh gần nhau | Khóa có thể chưa ổn định trước cạnh sau | Có thể không còn đúng một đèn; chưa đo |
+| Tín hiệu đổi trong khoảng setup/hold quanh cạnh lấy mẫu | Flip-flop có thể vào trạng thái siêu bền | Không khẳng định trạng thái cuối khi chưa đo |
 
-Như vậy dưới 1 µs, mạch vẫn xếp đúng thứ tự khi Δt lớn hơn khoảng 60 ns. Trong cửa sổ cỡ 50–60 ns, mạch không clock **không bảo đảm tuyệt đối** một đèn: luật ưu tiên chỉ che trường hợp đội số nhỏ bấm trước hoặc trùng; còn trường hợp đội số lớn bấm trước vài chục ns và metastability vẫn có xác suất nhỏ. Đây là giới hạn chung của mạch phân xử bất đồng bộ (arbiter). Con người không phân biệt được Δt < 1 ms, nên phân xử nào trong cửa sổ đó cũng công bằng như nhau. Mạch thật muốn bảo đảm tuyệt đối nên dùng clock: (1) đồng bộ 4 nút bằng 2 tầng FF với clock hệ thống (MTBF lỗi metastability tăng theo hàm mũ), rồi mạch ưu tiên tổ hợp chọn đúng một đội tại cùng một cạnh clock cho mọi FF; (2) chống dội nút (B04), vì dội có thể tạo nhiều cạnh — với thiết kế này dội của đội thắng không gây hại (Q̄i chặn), dội của đội thua chỉ nạp 0. Ngoài ra `CLKi` tự hạ xuống ngay sau khi Qi lên 1 (do Q̄i), tạo xung clock hẹp cỡ t_CLK→Q + 2 t_NOR; với 74HC74 độ rộng xung tối thiểu ≈ 20 ns nên cần kiểm datasheet hoặc thêm trễ nếu làm mạch thật.
+Phân tích trễ chỉ ước tính đường khóa khi hai cạnh gần nhau; không xác nhận chống siêu bền hay bảo đảm đúng một đèn. Trên Velxio chỉ quan sát bấm tuần tự B2 rồi B4. Khi làm mạch thật, cần chống dội, kiểm setup/hold, độ rộng xung clock và phương án đồng bộ hoặc phân xử phù hợp.
 
 ## Kiểm chứng
 

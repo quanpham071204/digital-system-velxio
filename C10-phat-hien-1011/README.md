@@ -69,4 +69,14 @@ Mạch đã tạo là Mealy có đăng ký đầu ra; sơ đồ Moore dùng đ�
 
 Từ thư mục repo chạy `python tools/gen_c10.py C10-phat-hien-1011/C10-phat-hien-1011.vlx`. Script lưu và đọc lại qua `vlx_extra.Circuit`, kiểm 4 trạng thái × 2 X × 2 RESET × 2 giá trị Z cũ × 3 chuyển clock = 96 trường hợp, bao gồm giữ khi không có cạnh lên. Đối chiếu cửa sổ trượt: `1011` phát hiện bit 4, `1011011` ở bit 4 và 7, `00011101011` ở bit 11.
 
+
+## Ảnh kiểm trực tiếp trên Velxio
+
+Dùng đèn hiển thị để kiểm logic số.
+
+![Hình C10.5](img/C10-1011011-bit7.png)
+*Hình C10.5: X=1, Q0Q1Z=101, LED Z sáng. Khi chạy lại riêng từng chuỗi sau RESET đồng bộ, LED hiện đúng trạng thái này tại bit 4 của 1011, bit 4 và 7 của 1011011 (lần sau là chồng lấn) và bit 11 của 00011101011; ảnh chụp tại bit 7 của 1011011.*
+
+Ba chuỗi thử riêng sau RESET đồng bộ. Với 1011011, Z ở bit 4–7 là 1,0,0,1. Ở cả bốn lần phát hiện, đèn hiện cùng trạng thái nên chỉ giữ một ảnh.
+
 RESET là đồng bộ, phải giữ đến một cạnh lên để xác lập trạng thái; không giả định giá trị khởi động của FF. Mạch thật cần chống dội clock, đảm bảo X/RESET thỏa setup và hold; trễ cổng và skew không được đo trong kiểm thử logic. Theo phụ đề ở Hình C10.2 trong báo cáo (70,52 s), bit thứ 6 của 1011011 cho X=1 và Q0Q1Z=110. Khung này chưa minh họa Z=1.

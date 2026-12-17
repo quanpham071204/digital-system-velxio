@@ -52,4 +52,4 @@ Mỗi công tắc có điện trở kéo xuống 10 kΩ; các LED Y, D0–D3, F 
 
 Mở `C03-mux-demux.vlx` trong Velxio. Tạo lại và kiểm tra bằng `python tools/gen_c03.py C03-mux-demux/C03-mux-demux.vlx` từ thư mục repo. Script lưu file, dùng `vlx_extra.Circuit` đọc lại và kiểm tra đủ 64 tổ hợp bốn đầu vào dữ liệu và hai bit chọn, bao gồm từng đầu ra DEMUX không chọn bằng 0; mạch majority được kiểm 8 tổ hợp. Kiểm tra Boolean này không thay thế mô phỏng Velxio.
 
-Trong project Velxio, VCC của IC được cấp nội bộ; khi lắp thật phải cấp đúng VCC/GND, đặt tụ decoupling sát IC, nối mức xác định cho cổng dư và tính dòng LED theo datasheet. Hai khung video trong báo cáo cho thấy MUX chọn I2=1 khi S=2, Y=1 (Hình C03.2) và I3=0 khi S=3, Y=0 (Hình C03.3). Chưa có khung minh họa riêng F=1; chưa đo phần cứng.
+Trong project Velxio, VCC của IC được cấp nội bộ; khi lắp thật phải cấp đúng VCC/GND, đặt tụ decoupling sát IC, nối mức xác định cho cổng dư và tính dòng LED theo datasheet. Hình C03.2 và C03.3 minh họa MUX. Hình C03.4 là ảnh Velxio cho thấy F=1 khi ABC=110. Chưa đo phần cứng.

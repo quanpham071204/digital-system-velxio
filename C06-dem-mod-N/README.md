@@ -51,4 +51,17 @@ Từ thư mục repo, chạy `python tools/gen_c06.py C06-dem-mod-N/C06-dem-mod-
 
 ## Mô phỏng và thực tế
 
+
+## Ảnh kiểm trực tiếp trên Velxio
+
+Dùng đèn hiển thị để kiểm logic số. Khi chụp, giao diện hiện cảnh báo SPICE không hội tụ; chỉ đọc mức logic trên LED, không dùng số liệu analog.
+
+![Hình C06.3](img/C06-101-truoc-canh-len.png)
+*Hình C06.3: N=6, CLK=0; Q2Q1Q0=101 trước cạnh lên.*
+
+![Hình C06.4](img/C06-000-sau-canh-len.png)
+*Hình C06.4: N=6, sau đúng một cạnh lên CLK: Q2Q1Q0=000. Đây là chuyển trạng thái đồng bộ, không phải phép đo glitch.*
+
+Ảnh chỉ xác nhận chuyển đồng bộ; không đo glitch hoặc reset bất đồng bộ.
+
 Một cách khác là giải mã trạng thái N rồi đưa tín hiệu về CLR bất đồng bộ. Do hồi tiếp clear, xung clear có thể bị rút ngắn; trễ các bit và cổng có thể gây glitch hoặc vi phạm yêu cầu xung reset. Thiết kế C06 quyết định trạng thái kế tiếp đồng bộ và không dùng đường CLR đó; vẫn cần tính setup/hold, clock skew, trễ clock-to-Q và chống dội công tắc khi làm mạch thật. Đây là phân tích, không phải kết quả đo. Chuỗi kiểm tra bắt đầu từ trạng thái 0 được cấp cho bộ kiểm chứng; trạng thái khi nạp Velxio cần quan sát. Mạch thực cần cơ chế khởi tạo phù hợp. Hình C06.2 trong báo cáo cho thấy Q0Q1Q2=110 ở cạnh lên CLK thứ 3/6 (14,72 s); khung này không đo glitch.
